@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3f4f6;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .login-card {
+      width: 375px;
+      padding: 30px 25px 25px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-card h2 {
+      margin: 8px 0 28px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #2a7c9b;
+    }
+
+    .login-card input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      margin-bottom: 17px;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+      border: 1px solid #ccd0d5;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .login-card input::placeholder { color: #777; }
+
+    .login-card input:focus {
+      border-color: #177bb8;
+      box-shadow: 0 0 0 3px rgba(23, 123, 184, 0.15);
+    }
+
+    /* Captcha text */
+    .captcha {
+      margin: 0 0 6px 10px;
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 3px;
+      color: #a8325a;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .links {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 0 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #9b3a5f;
+      text-decoration: none;
+    }
+
+    .links a:hover { text-decoration: underline; }
+
+    .btn-login {
+      display: block;
+      width: 100%;
+      height: 41px;
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: #177bb8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-login:hover { background: #12669b; }
+
+    .error {
+      min-height: 18px;
+      margin: -6px 0 6px;
+      font-size: 13px;
+      color: #c0392b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username *" required>
+    <input type="password" id="password" placeholder="Enter Password *" required>
+
+    <!-- Click the captcha text to get a new one -->
+    <div class="captcha" id="captcha" title="Click to refresh"></div>
+    <input type="text" id="code" placeholder="Enter verification Code" required>
+
+    <div class="error" id="error"></div>
+
+    <div class="links">
+      <a href="#">Forgot Password?</a><br>
+      <a href="#">Parent Registration?</a>
+      <a href="#">MFA Registration?</a>
+    </div>
+
+    <button type="submit" class="btn-login">Login</button>
+  </form>
+
+  <script>
+    const captchaEl = document.getElementById("captcha");
+    const errorEl = document.getElementById("error");
+    let captchaText = "";
+
+    function makeCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+      captchaText = "";
+      for (let i = 0; i < 7; i++) {
+        captchaText += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      captchaEl.textContent = captchaText;
+    }
+
+    captchaEl.addEventListener("click", makeCaptcha);
+    makeCaptcha();
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const code = document.getElementById("code").value;
+
+      if (code !== captchaText) {
+        errorEl.textContent = "Wrong verification code. Try again.";
+        makeCaptcha();
+        document.getElementById("code").value = "";
+        return;
+      }
+
+      errorEl.textContent = "";
+      alert("Login successful (demo)");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Timetable</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #fff;
+      color: #212529;
+    }
+
+    /* ---------- Page title ---------- */
+    .page-title {
+      margin: 0;
+      padding: 12px 0 6px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      border-bottom: 1px solid #c5e27a;
+    }
+
+    /* ---------- Filter bar ---------- */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 26px;
+      padding: 8px 20px 14px;
+      box-shadow: 0 6px 8px -6px rgba(0, 0, 0, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .field { display: flex; flex-direction: column; }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1b7f4b;
+      margin-bottom: 3px;
+    }
+
+    .field select {
+      width: 239px;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 15px;
+      color: #333;
+      background: #fff;
+      border: 1.5px solid #1b7f4b;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-group { display: flex; gap: 4px; }
+
+    .btn {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-search {
+      background: #1a7fc0;
+      color: #fff;
+      border: 1px solid #1a7fc0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    .btn-search:hover { background: #1568a3; }
+
+    .btn-reset {
+      background: #fff;
+      color: #212529;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .btn-reset:hover { background: #f1f1f1; }
+
+    /* ---------- Section title ---------- */
+    .section-title {
+      margin: 8px 0 0;
+      padding-bottom: 4px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      border-bottom: 1px solid #c5e27a;
+    }
+
+    .summary {
+      margin: 6px 0 2px 8px;
+      font-size: 14px;
+    }
+
+    /* ---------- Timetable ---------- */
+    .table-wrap { overflow-x: auto; padding: 0 6px; }
+
+    table.timetable {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 1500px;
+      font-size: 14px;
+    }
+
+    .timetable th {
+      background: #1e95e0;
+      color: #fff;
+      font-weight: 700;
+      height: 40px;
+      text-align: center;
+      border: 2px solid #fff;
+      border-top: none;
+    }
+
+    .timetable td {
+      border: 1px solid #b5dcef;
+      padding: 8px 8px;
+      height: 61px;
+      line-height: 1.35;
+      color: #333;
+    }
+
+    .timetable td:first-child { text-align: left; }
+
+    .timetable tbody tr:nth-child(odd)  { background: #f4f9fd; }
+    .timetable tbody tr:nth-child(even) { background: #ffffff; }
+
+    /* Column widths: Oday | 1 2 | 3 4 | 5 6 | 7 8 9 10 | 11-24 */
+    .timetable col.c-day  { width: 56px; }
+    .timetable col.c-sm   { width: 25px; }
+    .timetable col.c-lg   { width: 160px; }
+    .timetable col.c-wide { width: 155px; }
+    .timetable col.c-xs   { width: 32px; }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">Faculty Timetable</h1>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="field">
+      <label for="acyear">Academicyear</label>
+      <select id="acyear">
+        <option>2025-2026</option>
+        <option selected>2026-2027</option>
+        <option>2027-2028</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sem">Semesterid</label>
+      <select id="sem">
+        <option>Odd Sem</option>
+        <option selected>Even Sem</option>
+      </select>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-search" type="button">Search</button>
+      <button class="btn btn-reset" type="button">Reset</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">Academic Timetable</h2>
+  <div class="summary">Showing <b>1-5</b> of <b>5</b> items.</div>
+
+  <div class="table-wrap">
+    <table class="timetable" id="timetable">
+      <colgroup id="cols"></colgroup>
+      <thead><tr id="head-row"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const TOTAL_PERIODS = 24;
+
+    // Add or edit classes here: day -> { periodNumber: "text" }
+    const L  = "26SC1204E-L - S15 MA -RoomNo-C009";
+    const P1 = "26SC1204E-P - S15 A -RoomNo-F607";
+    const P2 = "26SC1204E-P - S15 A -RoomNo-F406";
+    const P3 = "26SC1204E-P - S15 A -RoomNo-F107";
+
+    const data = {
+      Mon: { 3: L },
+      Tue: { 3: L, 4: L },
+      Thu: { 7: P1, 8: P1 },
+      Fri: { 9: P2, 10: P2 },
+      Sat: { 7: P3, 8: P3 }
+    };
+
+    // Column width classes-
+    function colClass(n) {
+      if (n === 1 || n === 2) return "c-sm";
+      if (n === 3 || n === 4) return "c-lg";
+      if (n === 5 || n === 6) return "c-xs";
+      if (n >= 7 && n <= 10)  return "c-wide";
+      return "c-xs";
+    }
+
+    // Build colgroup + header
+    const cols = document.getElementById("cols");
+    const headRow = document.getElementById("head-row");
+
+    cols.innerHTML = '<col class="c-day">';
+    headRow.innerHTML = "<th>Oday</th>";
+
+    for (let n = 1; n <= TOTAL_PERIODS; n++) {
+      cols.innerHTML += `<col class="${colClass(n)}">`;
+      headRow.innerHTML += `<th>${n}</th>`;
+    }
+
+    // Build body rows
+    const body = document.getElementById("body");
+    Object.keys(data).forEach(day => {
+      let row = `<tr><td>${day}</td>`;
+      for (let n = 1; n <= TOTAL_PERIODS; n++) {
+        row += `<td>${data[day][n] || "-"}</td>`;
+      }
+      body.innerHTML += row + "</tr>";
+    });
+  </script>
+
+</body>
+</html>

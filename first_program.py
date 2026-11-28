@@ -1,0 +1,1 @@
+print("This is my first program hello word", 5+5) 

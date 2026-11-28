@@ -1,0 +1,186 @@
+1.HTML is a web development programming used to create static websites
+example: 1.youtube 2.Circbuzz 3.kluerp etc......
+2. The structure of HTML program
+   1)HTML program is a collection of different tags
+   2)Ever tag must maintain open and closed tags 
+    example: <HTML>...open tag
+    </html>...this is the closed tag
+    ------------------------------------
+    <head>
+    </head>
+    ------------------------------------
+3.Structure of HTML program:
+
+   <!Doctype>
+
+   <html>
+
+   <title>
+
+   </title>
+
+   <body>
+
+   --------------
+   --------------
+   --------------
+
+   </body>
+   </html> 
+---------------------------------------------------
+4.Various tags used in web development or web Design:
+----------------------------------------------------
+Heading tags:
+<h1></h1>
+<h2></h2>
+<h3></h3>
+<h4></h4>
+<h5></h5>
+<h6></h6>
+
+<h1>Full stack web development</h1>
+<h3>Sub heading</h3>
+
+main heading take h1
+any other side headings use other h2 or h3 or h4 or h5 or h6
+
+-----------------------------------------------------------
+my name is Bhargav i am from cse1 dept 
+
+<p>my name is Bhargav i am from cse1 dept</p>
+<br> break tag or self ended tag
+<hr> it is also a self ended tag
+
+Q, write an HTML program to display an employee table with the following details 
+empid
+empname
+empsalary
+empimage
+edit
+delete
+
+
+sol)
+
+<table>....</table>
+<tr>...</tr>.....Table row
+<th>....</th>......Table Heading
+<td>.....</td>...Table data
+--------------------------
+image tag:
+
+After creating the folder ,place an image into the folder.
+After paste the image into my folder,kindly check the name of the image 
+
+ex)my image name is :images.webp
+
+How to display an image on webpage?
+
+<img src = "name of the image along with the extension" alt = "not found",width = 50px,height=50px>
+
+<img src = "images.webp"alt = "not found",width = 50px and height = 50 px>
+-----------------------------------------------------------------------
+
+https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css
+=========================================================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p {
+            color: red;
+        }
+        h1{
+            color:green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Example for type selectors</h1>
+    <p>This is another line of type selectors</p>
+    
+</body>
+</html>
+==========================================================================================================================================<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Example for Universal selectors:</h1>
+    <h2>This is bhargav</h2>
+    <p>This is thanu</p>
+    <p>i am from vijayawada</p>
+    
+</body>
+</html>
+====================================================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Example for id Selectors</h1>
+    <h2>Another example for id selector</h2>
+    
+</body>
+</html>
+======================================================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .bhargav{
+            color: red;
+            text-align: center;
+        }
+        .thanu{
+            color: blue;
+            text-align: center;
+        }
+        </style>
+</head>
+<body>
+    <h1 class="bhargav"> example for class selector</h1>
+    <h2 class="thanu"> Another example for class selector</h2>
+</body>
+</html>
+==========================================================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button:hover{
+            background-color: lightblue;
+        }
+        h2::first-letter{
+            color: red;
+            font-size: 2em;
+        }
+    </style>
+</head>
+<body>
+    <h2>Example for psuedo Selectors</h2>
+    <button>click me </button>
+</body>
+</html>
+

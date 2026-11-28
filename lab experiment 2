@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description"
+ content="Student Activity Management Portal for viewing events and registering online">
+ <meta name="author" content="Siripurapu Bhargav Chowdary">
+ <meta name="theme-color" content="#0b5345">
+ <title>Student Activity Management Portal</title>
+ <style>
+ * {
+ box-sizing: border-box;
+ }
+ body {
+ margin: 0;
+ font-family: Verdana, sans-serif;
+ background-color: #eef5f3;
+ color: #1c1c1c;
+ line-height: 1.6;
+ }
+ .skip-link {
+ position: absolute;
+ left: -999px;
+ }
+ .skip-link:focus {
+ left: 10px;
+ top: 10px;
+ background: #000;
+ color: #fff;
+ padding: 8px;
+ }
+ header {
+ background-color: #0b5345;
+ color: #ffffff;
+ text-align: center;
+ padding: 28px 15px;
+ }
+ nav {
+ background-color: #073b31;
+ text-align: center;
+ padding: 10px;
+ }
+ nav a {
+ color: #ffffff;
+ text-decoration: none;
+ margin: 0 14px;
+ font-weight: bold;
+ }
+ nav a:hover, nav a:focus {
+ text-decoration: underline;
+ }
+ main {
+ max-width: 1000px;
+ margin: 0 auto;
+ padding: 20px;
+ }
+ section, aside {
+ background: #ffffff;
+ID: 2600031709
+2
+ padding: 20px;
+ margin-bottom: 20px;
+ border-radius: 8px;
+ }
+ h2 {
+ color: #0b5345;
+ }
+ .cards {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 16px;
+ }
+ article {
+ flex: 1 1 240px;
+ border: 1px solid #cfdad7;
+ border-radius: 8px;
+ padding: 14px;
+ }
+ aside {
+ border-left: 6px solid #f39c12;
+ background: #fff8e8;
+ }
+ label {
+ display: block;
+ margin-top: 12px;
+ font-weight: bold;
+ }
+ input, select, textarea {
+ width: 100%;
+ padding: 9px;
+ margin-top: 4px;
+ font-size: 15px;
+ border: 1px solid #555;
+ border-radius: 4px;
+ }
+ input[type="radio"], input[type="checkbox"] {
+ width: auto;
+ margin-right: 6px;
+ }
+ fieldset {
+ margin-top: 14px;
+ border: 1px solid #999;
+ padding: 12px;
+ }
+ fieldset label {
+ display: inline-block;
+ font-weight: normal;
+ margin-right: 16px;
+ }
+ button {
+ background-color: #0b5345;
+ color: #ffffff;
+ border: none;
+ padding: 11px 26px;
+ margin-top: 16px;
+ font-size: 15px;
+ border-radius: 5px;
+ cursor: pointer;
+ }
+ a:focus, input:focus, select:focus,
+ textarea:focus, button:focus {
+ outline: 3px solid #f39c12;
+ outline-offset: 2px;
+ }
+ footer {
+ background-color: #073b31;
+ color: #ffffff;
+ text-align: center;
+ padding: 18px;
+ID: 2600031709 3
+ }
+ </style>
+</head>
+<body>
+ <a class="skip-link" href="#main">Skip to main content</a>
+ <!-- Header -->
+ <header>
+ <h1>Student Activity Management Portal</h1>
+ <p>View events. Join activities. Register online.</p>
+ </header>
+ <!-- Navigation -->
+ <nav aria-label="Main navigation">
+ <a href="#about">About</a>
+ <a href="#events">Events</a>
+ <a href="#activities">Activities</a>
+ <a href="#register">Register</a>
+ </nav>
+ <!-- Main Content -->
+ <main id="main">
+ <section id="about">
+ <h2>About the Portal</h2>
+ <p>
+ This portal helps students view upcoming university events,
+ explore clubs and activities, and register for programs.
+ </p>
+ </section>
+ <section id="events">
+ <h2>Upcoming Events</h2>
+ <div class="cards">
+ <article>
+ <h3>Tech Fest 2026</h3>
+ <p><time datetime="2026-12-05">5 December 2026</time></p>
+ <p>Hackathon, robotics and project exhibition.</p>
+ </article>
+ <article>
+ <h3>Cultural Night</h3>
+ <p><time datetime="2026-12-12">12 December 2026</time></p>
+ <p>Music, dance and drama by student clubs.</p>
+ </article>
+ <article>
+ <h3>Sports Meet</h3>
+ <p><time datetime="2027-01-10">10 January 2027</time></p>
+ <p>Cricket, football, athletics and indoor games.</p>
+ </article>
+ </div>
+ </section>
+ <section id="activities">
+ <h2>University Activities</h2>
+ <article>
+ <h3>Coding Club</h3>
+ <p>Weekly workshops on web development and algorithms.</p>
+ </article>
+ <br>
+ <article>
+ <h3>Photography Club</h3>
+ <p>Photo walks, exhibitions and editing sessions.</p>
+ </article>
+ <br>
+ <article>
+ <h3>NSS Volunteering</h3>
+ <p>Community service and awareness drives.</p>
+ </article>
+ </section>
+ID: 2600031709 4
+ <aside>
+ <h2>Notice</h2>
+ <p>Registrations close three days before each event.</p>
+ </aside>
+ <!-- Registration Form -->
+ <section id="register">
+ <h2>Student Registration Form</h2>
+ <p>All fields marked * are required.</p>
+ <form action="#" method="post">
+ <label for="fullname">Full Name *</label>
+ <input type="text" id="fullname" name="fullname"
+ autocomplete="name" required>
+ <label for="regno">Registration Number *</label>
+ <input type="text" id="regno" name="regno"
+ inputmode="numeric" required>
+ <label for="email">Email Address *</label>
+ <input type="email" id="email" name="email"
+ autocomplete="email" required>
+ <label for="dept">

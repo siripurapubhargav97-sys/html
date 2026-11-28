@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description"
+ content="City Care Hospital services, doctors and online appointment booking">
+ <meta name="author" content="Siripurapu Bhargav Chowdary">
+ <meta name="theme-color" content="#0b4f6c">
+ <title>City Care Hospital - Appointment Management</title>
+ <style>
+ * {
+ box-sizing: border-box;
+ }
+ body {
+ margin: 0;
+ font-family: Verdana, sans-serif;
+ background-color: #eef4f8;
+ color: #1c1c1c;
+ line-height: 1.6;
+ }
+ .skip-link {
+ position: absolute;
+ left: -999px;
+ }
+ .skip-link:focus {
+ left: 10px;
+ top: 10px;
+ background: #000;
+ color: #fff;
+ padding: 8px;
+ }
+ header {
+ background-color: #0b4f6c;
+ color: #ffffff;
+ text-align: center;
+ padding: 28px 15px;
+ }
+ nav {
+ background-color: #083a50;
+ text-align: center;
+ padding: 10px;
+ }
+ nav a {
+ color: #ffffff;
+ text-decoration: none;
+ margin: 0 14px;
+ font-weight: bold;
+ }
+ nav a:hover, nav a:focus {
+ text-decoration: underline;
+ }
+ main {
+ max-width: 1000px;
+ margin: 0 auto;
+ padding: 20px;
+ }
+ section, aside {
+ background: #ffffff;
+ padding: 20px;
+ margin-bottom: 20px;
+ border-radius: 8px;
+ }
+ h2 {
+ color: #0b4f6c;
+ }
+ .cards {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 16px;
+ }
+ article {
+ flex: 1 1 240px;
+ border: 1px solid #c9d8e0;
+ border-radius: 8px;
+ padding: 14px;
+ }
+ aside {
+ border-left: 6px solid #f39c12;
+ background: #fff8e8;
+ }
+ label {
+ display: block;
+ margin-top: 12px;
+ font-weight: bold;
+ }
+ input, select, textarea {
+ width: 100%;
+ padding: 9px;
+ margin-top: 4px;
+ font-size: 15px;
+ border: 1px solid #555;
+ border-radius: 4px;
+ }
+ fieldset {
+ margin-top: 14px;
+ border: 1px solid #999;
+ padding: 12px;
+ }
+ .hint {
+ margin: 2px 0 0;
+ font-size: 13px;
+ color: #444;
+ }
+ .error {
+ margin: 2px 0 0;
+ font-size: 14px;
+ color: #b00020;
+ }
+ button {
+ background-color: #0b4f6c;
+ color: #ffffff;
+ border: none;
+ padding: 11px 26px;
+ margin-top: 16px;
+ font-size: 15px;
+ border-radius: 5px;
+ cursor: pointer;
+ }
+ a:focus, input:focus, select:focus,
+ textarea:focus, button:focus {
+ outline: 3px solid #f39c12;
+ outline-offset: 2px;
+ }
+ footer {
+ background-color: #083a50;
+ color: #ffffff;
+ text-align: center;
+ padding: 18px;
+ }
+ footer a {
+ color: #ffffff;
+ }
+ </style>
+</head>
+<body>
+ <a class="skip-link" href="#main">Skip to main content</a>
+ <!-- Header -->
+ <header>
+ <h1>City Care Hospital</h1>
+ <p>Quality care. Easy appointments.</p>
+ </header>
+ <!-- Navigation -->
+ <nav aria-label="Main navigation">
+ <a href="#services">Services</a>
+ <a href="#doctors">Doctors</a>
+ <a href="#appointment">Book Appointment</a>
+ </nav>
+ <!-- Main Content -->
+ <main id="main">
+ <section id="services" aria-labelledby="services-heading">
+ <h2 id="services-heading">Our Services</h2>
+ <div class="cards">
+ <article>
+ <h3>Cardiology</h3>
+ <p>Heart checkups, ECG and cardiac care.</p>
+ </article>
+ <article>
+ <h3>Pediatrics</h3>
+ <p>Child health, vaccination and growth monitoring.</p>
+ </article>
+ <article>
+ <h3>Orthopedics</h3>
+ <p>Bone, joint and sports injury treatment.</p>
+ </article>
+ </div>
+ </section>
+ <section id="doctors" aria-labelledby="doctors-heading">
+ <h2 id="doctors-heading">Our Doctors</h2>
+ <div class="cards">
+ <article>
+ <h3>Dr. A. Sharma</h3>
+ <p>Cardiologist, 15 years of experience.</p>
+ </article>
+ <article>
+ <h3>Dr. R. Rao</h3>
+ <p>Pediatrician, 10 years of experience.</p>
+ </article>
+ <article>
+ <h3>Dr. S. Reddy</h3>
+ <p>Orthopedic Surgeon, 12 years of experience.</p>
+ </article>
+ </div>
+ </section>
+ <aside>
+ <h2>Notice</h2>
+ <p>Appointments must be booked at least one day in advance.</p>
+ </aside>
+ <!-- Appointment Form -->
+ <section id="appointment" aria-labelledby="appointment-heading">
+ <h2 id="appointment-heading">Patient Appointment Form</h2>
+ <p>All fields marked * are required.</p>
+ <form id="appointment-form" action="#" method="post" novalidate>
+ <fieldset>
+ <legend>Patient Details</legend>
+ <label for="fullname">Full Name *</label>
+ <input type="text" id="fullname" name="fullname"
+ autocomplete="name" required aria-describedby="fullname-error">
+ <p class="error" id="fullname-error" aria-live="polite"></p>
+ <label for="phone">Phone Number *</label>
+ <input type="tel" id="phone" name="phone" pattern="[0-9]{10}"
+ autocomplete="tel" required aria-describedby="phone-hint phone-error">
+ <p class="hint" id="phone-hint">Enter 10 digits without spaces.</p>
+ <p class="error" id="phone-error" aria-live="polite"></p>
+ <label for="email">Email Address *</label>
+ <input type="email" id="email" name="email"
+ autocomplete="email" required aria-describedby="email-error">
+ <p class="error" id="email-error" aria-live="polite"></p>
+ </fieldset>
+ <fieldset>
+ <legend>Appointment Details</legend>
+ <label for="dept">Department *</label>
+ <select id="dept" name="dept" required aria-describedby="dept-error">
+ <option value="">-- Select Department --</option>
+ <option value="cardiology">Cardiology</option>
+ <option value="pediatrics">Pediatrics</option>
+ <option value="orthopedics">Orthopedics</option>
+ </select>
+ <p class="error" id="dept-error" aria-live="polite"></p>
+ <label for="doctor">Preferred Doctor</label>
+ <select id="doctor" name="doctor">
+ <option value="">-- Any Available Doctor --</option>
+ <option value="sharma">Dr. A. Sharma</option>
+ <option value="rao">Dr. R. Rao</option>
+ <option value="reddy">Dr. S. Reddy</option>
+ </select>
+ <label for="date">Appointment Date *</label>
+ <input type="date" id="date" name="date" required
+ aria-describedby="date-error">
+ <p class="error" id="date-error" aria-live="polite"></p>
+ <label for="reason">Reason for Visit</label>
+ <textarea id="reason" name="reason" rows="4"></textarea>
+ </fieldset>
+ <button type="submit">Book Appointment</button>
+ <p id="form-status" role="status"></p>
+ </form>
+ </section>
+ </main>
+ <!-- Footer -->
+ <footer>
+ <p>&copy; 2026 City Care Hospital</p>
+ <address>
+ Contact: <a href="mailto:appointments@citycare.org">appointments@citycare.org</a>
+ </address>
+ <p><small>Created by Siripurapu Bhargav Chowdary</small></p>
+ </footer>
+ <script>
+ var form = document.getElementById('appointment-form');
+ var status = document.getElementById('form-status');
+ var fields = form.querySelectorAll('input[required], select[required]');
+ 
+ document.getElementById('date').min =
+ new Date(Date.now() + 86400000).toISOString().split('T')[0];
+ 
+ function check(field) {
+ var error = document.getElementById(field.id + '-error');
+ var message = '';
+ if (field.validity.valueMissing) {
+ message = 'This field is required.';
+ } else if (field.validity.patternMismatch) {
+ message = 'Enter a valid 10 digit phone number.';
+ } else if (field.validity.typeMismatch) {
+ message = 'Enter a valid email address.';
+ } else if (field.validity.rangeUnderflow) {
+ message = 'Choose a date from tomorrow onwards.';
+ }
+ error.textContent = message;
+ field.setAttribute('aria-invalid', message ? 'true' : 'false');
+ return message === '';
+ }
+ 
+ fields.forEach(function (field) {
+ field.addEventListener('blur', function () { check(field); });
+ });
+ 
+ form.addEventListener('submit', function (e) {
+ e.preventDefault();
+ var first = null;
+ fields.forEach(function (field) {
+ if (!check(field) && !first) { first = field; }
+ });
+ if (first) {
+ first.focus();
+ status.textContent = 'Please correct the errors and submit again.';
+ } else {
+ status.textContent = 'Appointment request submitted successfully.';
+ form.reset();
+ }
+ });
+ </script>
+</body>
+</html>
