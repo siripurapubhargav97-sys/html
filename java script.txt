@@ -1,0 +1,63 @@
+HTML:
+A Language used to create static, non-responsive web-pages.
+CSS:
+used to place the HTML elements in a web page by using different kinds of properties like flex and grid.
+Java script:
+A Language is used to create Dynamic and responsive web pages.
+
+1)How to save this Java script files:
+                        to save java script files, we use the .java script extension
+Ex)bhargav.js
+           thanu.js
+2)where we can write the java script code:
+     1)we used to java script code in Vs code editor or Node java script. 
+*if you want to run any java script program must install node java script into our systems.
+3)to check the output of java script program we use the either Browser or console or node java script 
+4)How java script embedded in HTML:
+
+we can write java script code in 2 ways:
+                              1)java script code inside the HTML program by using <script></script> Tag.
+                              2)Create a java script file externally and import that in to HTML file by using <script src = external.java script></script> 
+How to Read and print data in java script:
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Document.write()
+Document.writeln()
+
+Above to functions are used to print the content.
+
+input function:prompt();..is used to read the content 
+---------------------------------------------------------------------------------------------------------
+
+Variable: Named memory location.
+
+datatype: used to identify the type of data.
+--------------------------------------------------------------------
+what is the difference between 
+        var,let and const
+
+above 3 are the keywords used to allocate memory to the variables.
+
+older java script version are used var and const
+
+latest java script version are used let and const
+---------------------------------------------
+why we are using const:
+         const pi = 3.14;
+                 pi = pi+1;//its not accepted.
+         clg(pi);
+----------------------------------------------------------------------------------------------------------------
+var x=10;
+        var x=29;..........Accepted
+
+document.write(a);
+
+----------------------------------------------------------------------------------------------------------------
+let x=10;
+        x=20;
+document.write(X);
+
+
+
+
+
