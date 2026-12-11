@@ -1,29 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Web Technologies</title>
-
-    <style>
-        h1 {
-            color: blue;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
-
 <body>
+   <form>
+  <p>Skills:</p>
 
-<h1 id="title">Hello Student</h1>
+  <input type="checkbox" id="java" name="skill">
+  <label for="java">Java</label>
 
-<button onclick="change()">
-    Click Me
-</button>
+  <input type="checkbox" id="html" name="skill">
+  <label for="html">HTML</label>
 
-<script>
-function change() {
-    document.getElementById("title").innerHTML =
-    "Welcome to Web Development";
-}
-</script>
-
+  <input type="checkbox" id="css" name="skill">
+  <label for="css">CSS</label>
+</form> 
 </body>
 </html>
